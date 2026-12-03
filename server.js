@@ -165,7 +165,7 @@ app.post('/signout', (req, res, next) => {
     res.redirect(303, '/signin.html');
   });
 });
-
+require('./inventory')(app, db);
 app.listen(3000, '127.0.0.1', () => {
   console.log('SaveBite is running at http://localhost:3000');
 });
