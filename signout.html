@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Out | SaveBite</title>
+    <link rel="stylesheet" href="common.css">
+    <script src="common.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a class="brand" href="meals.html">
+                SaveBite<span>.</span>
+            </a>
+
+            <nav>
+                <a href="meals.html" class="nav-link">Meal ideas</a>
+                <a href="waste.html" class="nav-link">Waste totals</a>
+                <a href="signout.html" class="button button-outline">Sign out</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="signout-wrapper">
+
+        <section class="signout-card">
+
+            <div class="logout-icon">
+                <svg width="42" height="42" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h7a2 2 0 0 1 2 2v14
+                             a2 2 0 0 1-2 2h-7"/>
+
+                </svg>
+            </div>
+
+            <h1>Sign out</h1>
+
+            <p>Are you sure you want to sign out?</p>
+
+            <div class="signout-actions">
+
+                <button class="button" id="confirm-signout">
+                    Sign out
+                </button>
+
+                <a href="meals.html" class="button button-outline">
+                    Cancel
+                </a>
+
+            </div>
+
+            <p id="signout-message" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SaveBite. — Save food, save money.</p>
+    </footer>
+
+</body>
+</html>

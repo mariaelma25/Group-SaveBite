@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Totals | SaveBite</title>
+    <link rel="stylesheet" href="common.css">
+    <script src="common.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a class="brand" href="meals.html">
+                SaveBite<span>.</span>
+            </a>
+
+            <nav>
+                <a href="meals.html" class="nav-link">Meal ideas</a>
+                <a href="waste.html" class="nav-link active">Waste totals</a>
+                <a href="signout.html" class="button button-outline">Sign out</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Waste totals</h1>
+            <p>See how many items you've marked as used or discarded.</p>
+        </section>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total items</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Used items</p>
+                <h2 id="used">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Wasted items</p>
+                <h2 id="wasted">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Waste rate</p>
+                <h2 id="rate">0%</h2>
+            </div>
+
+        </div>
+
+        <div class="chart-grid">
+
+            <section class="panel">
+
+                <h2>Food usage overview</h2>
+
+                <div class="donut" id="donut">
+                    <div class="donut-centre">
+                        <strong id="chart-total">0</strong>
+                        <span>Items</span>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span class="green-dot"></span>
+                    Used items
+                    <span class="blue-dot"></span>
+                    Wasted items
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Monthly waste trend</h2>
+
+                <div class="bar-chart" id="bar-chart">
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="panel activity-panel">
+
+            <h2>Recent activity</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food item</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="tip-panel">
+
+            <h2>Reduce food waste</h2>
+
+            <p>
+                Plan your meals and use food before it expires.
+                Discover recipes based on your available ingredients.
+            </p>
+
+            <a href="meals.html" class="button">
+                Get meal ideas
+            </a>
+
+        </section>
+
+        <p class="subtitle">Preview using sample data.</p>
+
+    </main>
+
+    <footer>
+        <p>SaveBite. — Save food, save money.</p>
+    </footer>
+
+</body>
+</html>
