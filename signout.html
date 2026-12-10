@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Out | SaveBite</title>
-    <link rel="stylesheet" href="common.css">
-    <script src="common.js" defer></script>
+    <link rel="stylesheet" href="/common.css">
+    <script src="/common.js" defer></script>
 </head>
 
 <body>
@@ -14,14 +14,15 @@
     <header class="site-header">
         <div class="container header-inner">
 
-            <a class="brand" href="meals.html">
+            <a class="brand" href="/dashboard">
                 SaveBite<span>.</span>
             </a>
 
             <nav>
-                <a href="meals.html" class="nav-link">Meal ideas</a>
-                <a href="waste.html" class="nav-link">Waste totals</a>
-                <a href="signout.html" class="button button-outline">Sign out</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/meals" class="nav-link">Meal ideas</a>
+                <a href="/waste" class="nav-link">Waste totals</a>
+                <a href="/signout" class="button button-outline">Sign out</a>
             </nav>
 
         </div>
@@ -51,11 +52,11 @@
 
             <div class="signout-actions">
 
-                <button class="button" id="confirm-signout">
+                <form method="post" action="/signout"><button type="submit" class="button" id="confirm-signout">
                     Sign out
-                </button>
+                </button></form>
 
-                <a href="meals.html" class="button button-outline">
+                <a href="/dashboard" class="button button-outline">
                     Cancel
                 </a>
 

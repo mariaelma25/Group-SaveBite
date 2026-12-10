@@ -47,7 +47,7 @@ const recipes = [
 
 // Display Meal Ideas
 
-function displayRecipes() {
+async function displayRecipes() {
 
     const recipeContainer = document.getElementById("recipes");
 
@@ -57,7 +57,15 @@ function displayRecipes() {
 
     recipeContainer.innerHTML = "";
 
-    recipes.forEach((recipe, index) => {
+    const items = await getData('/api/inventory');
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const normalize = value => value.toLowerCase().trim().replace(/tomatoes/g,'tomato').replace(/carrots/g,'carrot').replace(/eggs/g,'egg').replace(/peas/g,'pea');
+    const available = items.filter(item => item.expiry >= today);
+    const matches = (ingredient,item) => normalize(ingredient) === normalize(item.name);
+    const ranked = recipes.map(recipe => ({...recipe, matched: recipe.ingredients.filter(i => available.some(item => matches(i,item))), earliest: available.filter(item => recipe.ingredients.some(i => matches(i,item))).map(item => item.expiry).sort()[0]})).filter(r => r.matched.length).sort((a,b) => a.earliest.localeCompare(b.earliest) || b.matched.length-a.matched.length);
+    if (!ranked.length) recipeContainer.textContent = 'No matching recipes yet. Add food to your inventory.';
+    ranked.forEach((recipe, index) => {
 
         const card = document.createElement("article");
 
@@ -78,11 +86,11 @@ function displayRecipes() {
 
                 <div class="ingredients">
 
-                    <strong>Ingredients:</strong>
+                    <strong>Ingredients (${recipe.matched.length}/${recipe.ingredients.length} available):</strong>
 
                     <ul>
                         ${recipe.ingredients.map(
-                            item => `<li>${item}</li>`
+                            item => `<li>${item} — ${recipe.matched.includes(item) ? "Available" : "Not in inventory"}</li>`
                         ).join("")}
                     </ul>
 
@@ -139,44 +147,20 @@ function displayRecipes() {
 // Waste Totals - Sample Data
 // =================================
 
-const wasteData = {
-    used: 18,
-    wasted: 6
-};
+let wasteData = {used:0,wasted:0};
+let monthlyData = [];
+let foodHistory = [];
 
-const monthlyData = [
-    { month: "Aug", waste: 3 },
-    { month: "Sep", waste: 4 },
-    { month: "Oct", waste: 5 },
-    { month: "Nov", waste: 6 },
-    { month: "Dec", waste: 6 }
-];
-
-const foodHistory = [
-    {
-        name: "Spinach",
-        quantity: 3,
-        status: "Used",
-        date: "08 Dec 2026"
-    },
-    {
-        name: "Milk",
-        quantity: 6,
-        status: "Wasted",
-        date: "07 Dec 2026"
-    },
-    {
-        name: "Tomatoes",
-        quantity: 15,
-        status: "Used",
-        date: "06 Dec 2026"
-    }
-];
-
+async function getData(url) {
+    const response = await fetch(url, {cache:'no-store'});
+    if (response.status === 401) location.assign('/signin.html');
+    if (!response.ok) throw new Error('Unable to load data');
+    return response.json();
+}
 
 // Display Waste Statistics
 
-function displayWasteTotals() {
+async function displayWasteTotals() {
 
     const totalElement = document.getElementById("total");
 
@@ -184,6 +168,15 @@ function displayWasteTotals() {
         return;
     }
 
+    const records = await getData('/api/waste');
+    for (const item of records) wasteData[item.status] += item.quantity;
+    foodHistory = records.slice(0,20).map(item => ({name:item.name,quantity:item.quantity,status:item.status === 'used' ? 'Used' : 'Wasted',date:item.recorded_at.slice(0,10)}));
+    const now = new Date();
+    for (let offset=4; offset>=0; offset--) {
+        const month = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-offset,1));
+        const key = month.toISOString().slice(0,7);
+        monthlyData.push({month:month.toLocaleString('en-GB',{month:'short',timeZone:'UTC'}),waste:records.filter(r=>r.status==='wasted' && r.recorded_at.startsWith(key)).reduce((sum,r)=>sum+r.quantity,0)});
+    }
     const used = wasteData.used;
 
     const wasted = wasteData.wasted;
@@ -292,66 +285,25 @@ function displayHistory() {
             ? "status-used"
             : "status-wasted";
 
-        row.innerHTML = `
-            <td>${item.name}</td>
-
-            <td>${item.quantity}</td>
-
-            <td>
-                <span class="${statusClass}">
-                    ${item.status}
-                </span>
-            </td>
-
-            <td>${item.date}</td>
-        `;
+        for (const value of [item.name,item.quantity,item.status,item.date]) {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            if (value === item.status) cell.className = statusClass;
+            row.append(cell);
+        }
 
         history.appendChild(row);
     });
 }
 
 
-// =================================
-// Sign Out Page - Demo
-// =================================
-
-function setupSignout() {
-
-    const signoutButton = document.getElementById(
-        "confirm-signout"
-    );
-
-    if (!signoutButton) {
-        return;
-    }
-
-    signoutButton.addEventListener("click", function () {
-
-        const message = document.getElementById(
-            "signout-message"
-        );
-
-        message.textContent =
-            "You have signed out successfully (demo).";
-
-        this.disabled = true;
-
-        this.textContent = "Signed out";
-
-    });
-}
-
-
-// =================================
-// Run Functions When Page Loads
-// =================================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    displayRecipes();
-
-    displayWasteTotals();
-
-    setupSignout();
-
+document.addEventListener('DOMContentLoaded', () => {
+    const showError = error => {
+        const message = document.createElement('p');
+        message.setAttribute('role','alert');
+        message.textContent = 'Could not load data. Please refresh or sign in again.';
+        document.querySelector('main').prepend(message);
+    };
+    displayRecipes().catch(showError);
+    displayWasteTotals().catch(showError);
 });
