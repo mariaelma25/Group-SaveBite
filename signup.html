@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- The viewport setting lets the layout fit a phone screen. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | SaveBite</title>
+
+  <style>
+    /* Include padding and borders in each element's width. */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Centre the card. The gradient softens the food photo. */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background:
+        linear-gradient(135deg, #102d2366, #102d2399),
+        url("savebite-food.png") center / cover no-repeat,
+        #102d23;
+      color: #193329;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    /* The card can shrink on small screens and caps its width on desktops. */
+    .signup-card {
+      width: min(100%, 440px);
+      overflow: hidden;
+      border: 1px solid #e1e8d7;
+      border-radius: 24px;
+      background: #fffef8;
+      box-shadow: 0 24px 70px #081d1680;
+    }
+
+    .card-header {
+      padding: 16px 24px;
+      background: #e6efd8;
+      text-align: center;
+    }
+
+    .brand {
+      color: #174735;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .card-content {
+      padding: clamp(24px, 6vw, 36px);
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font: bold clamp(1.75rem, 6vw, 2.25rem)/1.15 Georgia, serif;
+    }
+
+    .intro {
+      margin: 8px 0 24px;
+      color: #465e51;
+      text-align: center;
+    }
+
+    /* Stack the fields and give each one the same amount of space. */
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 650;
+    }
+
+    input,
+    button {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #819587;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    input {
+      background: white;
+      color: #193329;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 5px;
+      color: #465e51;
+    }
+
+    button {
+      border-color: #174735;
+      background: #174735;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #103326;
+    }
+
+    /* Show which control is selected when someone navigates with Tab. */
+    :focus-visible {
+      outline: 3px solid #946017;
+      outline-offset: 3px;
+    }
+
+    .signin-link {
+      margin: 20px 0 0;
+      text-align: center;
+    }
+
+    a {
+      color: #174735;
+      text-underline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="signup-card">
+    <header class="card-header">
+      <!-- The SaveBite name links back to the public welcome page. -->
+      <a class="brand" href="index.html">SaveBite</a>
+    </header>
+
+    <div class="card-content">
+      <h1>Create an account</h1>
+      <p class="intro">Start tracking the food in your kitchen.</p>
+
+      <!-- POST sends the fields in the request body to the future Express route. -->
+      <form method="post" action="/signup">
+        <div>
+          <!-- The label's for value matches the input's id. -->
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email"
+                 autocomplete="email" required>
+        </div>
+
+        <div>
+          <label for="password">Password</label>
+          <!-- aria-describedby connects the password field to its help text. -->
+          <input id="password" name="password" type="password"
+                 autocomplete="new-password" minlength="10"
+                 aria-describedby="password-help" required>
+          <small class="hint" id="password-help">Use at least 10 characters.</small>
+        </div>
+
+        <button type="submit">Create account</button>
+      </form>
+
+      <p class="signin-link">
+        Already have an account? <a href="signin.html">Sign in</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>
